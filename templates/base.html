@@ -161,71 +161,79 @@
     
     <!-- Theme Toggle Script -->
     <script>
-    // Theme Management
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    const htmlElement = document.documentElement;
-
-    // Get current theme from user preference or localStorage
-    function getCurrentTheme() {
-        {% if current_user.is_authenticated %}
-            return '{{ current_user.theme_preference }}';
-        {% else %}
-            return localStorage.getItem('theme') || 'dark';
-        {% endif %}
-    }
-
-    // Apply theme
-    function applyTheme(theme) {
-        htmlElement.setAttribute('data-bs-theme', theme);
-        
-        if (theme === 'light') {
-            themeIcon.className = 'fas fa-sun';
-            themeToggle.title = 'Switch to dark mode';
-        } else {
-            themeIcon.className = 'fas fa-moon';
-            themeToggle.title = 'Switch to light mode';
-        }
-        
-        // Store in localStorage for non-authenticated users
-        {% if not current_user.is_authenticated %}
-            localStorage.setItem('theme', theme);
-        {% endif %}
-    }
-
-    // Initialize theme on page load
-    const currentTheme = getCurrentTheme();
-    applyTheme(currentTheme);
-
-    // Theme toggle event listener
-    themeToggle.addEventListener('click', async function() {
-        const currentTheme = htmlElement.getAttribute('data-bs-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        
-        applyTheme(newTheme);
-        
-        // Update user preference if authenticated
-        {% if current_user.is_authenticated %}
-        try {
-            const response = await fetch('/api/user/theme', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ theme: newTheme })
-            });
-            
-            if (!response.ok) {
-                console.error('Failed to update theme preference');
-            }
-        } catch (error) {
-            console.error('Error updating theme preference:', error);
-        }
-        {% endif %}
-    });
-
-    // Smooth page transitions
     document.addEventListener('DOMContentLoaded', function() {
+        // Theme Management
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        // Check if elements exist before proceeding
+        if (!themeToggle || !themeIcon) {
+            console.warn('Theme toggle elements not found');
+            return;
+        }
+
+        // Get current theme from user preference or localStorage
+        function getCurrentTheme() {
+            {% if current_user.is_authenticated %}
+                return '{{ current_user.theme_preference }}';
+            {% else %}
+                return localStorage.getItem('theme') || 'dark';
+            {% endif %}
+        }
+
+        // Apply theme
+        function applyTheme(theme) {
+            htmlElement.setAttribute('data-bs-theme', theme);
+            
+            if (theme === 'light') {
+                themeIcon.className = 'fas fa-sun';
+                themeToggle.title = 'Switch to dark mode';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeToggle.title = 'Switch to light mode';
+            }
+            
+            // Store in localStorage for non-authenticated users
+            {% if not current_user.is_authenticated %}
+                localStorage.setItem('theme', theme);
+            {% endif %}
+        }
+
+        // Initialize theme on page load
+        const currentTheme = getCurrentTheme();
+        applyTheme(currentTheme);
+
+        // Theme toggle event listener
+        themeToggle.addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            applyTheme(newTheme);
+            
+            // Update user preference if authenticated
+            {% if current_user.is_authenticated %}
+            try {
+                const response = await fetch('/api/user/theme', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ theme: newTheme })
+                });
+                
+                if (!response.ok) {
+                    console.error('Failed to update theme preference');
+                }
+            } catch (error) {
+                console.error('Error updating theme preference:', error);
+            }
+            {% endif %}
+        });
+
+        // Smooth page transitions
         // Add fade-in animation to main content
         document.body.style.opacity = '0';
         document.body.style.transition = 'opacity 0.3s ease-in-out';
