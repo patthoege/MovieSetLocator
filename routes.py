@@ -3,6 +3,7 @@ from flask_login import login_user, logout_user, login_required, current_user
 from app import app, db
 from models import data_manager, User, FavoriteLocation, VisitedLocation, LocationSuggestion
 from forms import LoginForm, RegisterForm, ProfileForm, VisitLocationForm, SuggestionForm
+from omdb_service import omdb_service
 import requests
 import os
 from datetime import datetime
@@ -14,7 +15,7 @@ def index():
 
 @app.route('/search')
 def search():
-    """Search page with results"""
+    """Search page with results using OMDb API"""
     query = request.args.get('q', '').strip()
     search_type = request.args.get('type', 'movie')  # movie or city
     
@@ -23,12 +24,20 @@ def search():
     
     if query:
         if search_type == 'movie':
-            results = data_manager.search_movies(query)
-            # Get locations for the first movie if found
-            if results:
-                movie_id = results[0].get('id')
-                if movie_id:
-                    locations = data_manager.get_locations_for_movie(movie_id)
+            # Search for movies using OMDb API
+            if omdb_service:
+                results = omdb_service.search_movies(query, 'movie')
+                # Also search for series
+                series_results = omdb_service.search_movies(query, 'series')
+                results.extend(series_results)
+            else:
+                # Fallback to JSON data if OMDb service is unavailable
+                results = data_manager.search_movies(query)
+                # Get locations for the first movie if found
+                if results:
+                    movie_id = results[0].get('id')
+                    if movie_id:
+                        locations = data_manager.get_locations_for_movie(movie_id)
         else:  # search by city
             locations = data_manager.search_locations_by_city(query)
             # Get unique movies from these locations
@@ -48,8 +57,17 @@ def search():
 
 @app.route('/movie/<movie_id>')
 def movie_details(movie_id):
-    """Movie details page with locations"""
-    movie = data_manager.get_movie_by_id(movie_id)
+    """Movie details page with locations using OMDb API"""
+    movie = None
+    
+    # Try to get movie details from OMDb API first
+    if omdb_service:
+        movie = omdb_service.get_movie_details(movie_id)
+    
+    # Fallback to JSON data if OMDb fails
+    if not movie:
+        movie = data_manager.get_movie_by_id(movie_id)
+    
     if not movie:
         flash('Movie not found', 'error')
         return redirect(url_for('index'))

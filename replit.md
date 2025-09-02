@@ -17,11 +17,15 @@ Preferred communication style: Simple, everyday language.
 - **Client-Side Interactivity**: JavaScript for map functionality, trip planning, and dynamic user interactions
 
 ### Data Management
-- **File-Based Storage**: Uses a `DataManager` class to handle JSON file operations for movies, locations, and suggestions
-- **Data Models**: Three main data entities stored in separate JSON files:
-  - Movies/Series with metadata (title, year, director, genre)
-  - Filming locations with geographic coordinates and visit information
-  - User suggestions for new locations (moderated system)
+- **OMDb API Integration**: Now uses the OMDb API for real-time movie and TV series data with comprehensive metadata
+- **Hybrid Storage**: 
+  - Movie/Series data: Fetched from OMDb API with detailed information (ratings, cast, posters, etc.)
+  - Filming locations: Still managed via JSON files for custom location database
+  - User suggestions: Stored in PostgreSQL database for moderation system
+- **Data Models**: 
+  - Movies/Series: Real-time data from OMDb including ratings, posters, cast, runtime
+  - Filming locations: Custom database with geographic coordinates and visit information
+  - User data: PostgreSQL models for authentication, favorites, and visited locations
 
 ### Frontend Architecture
 - **Bootstrap Framework**: Dark theme responsive design with custom CSS overlays
