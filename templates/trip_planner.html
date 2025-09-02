@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+
+{% block title %}Trip Planner - Movie Location Finder{% endblock %}
+
+{% block extra_head %}
+<style>
+    #trip-map {
+        height: 400px;
+        width: 100%;
+        border-radius: 0.375rem;
+    }
+    
+    .trip-location {
+        cursor: move;
+        transition: all 0.2s;
+    }
+    
+    .trip-location:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .trip-location.dragging {
+        opacity: 0.5;
+    }
+    
+    .drag-handle {
+        cursor: move;
+        color: var(--bs-secondary);
+    }
+    
+    .drag-handle:hover {
+        color: var(--bs-primary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <h2><i class="fas fa-route me-2"></i>Trip Planner</h2>
+            <p class="text-muted">Plan your movie location adventure. Add locations from search results and create your perfect itinerary.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Trip Details Column -->
+        <div class="col-lg-6">
+            <!-- Trip Summary -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-suitcase me-2"></i>My Movie Trip</h5>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button class="btn btn-outline-secondary" id="save-trip" style="display: none;">
+                            <i class="fas fa-save me-1"></i>Save
+                        </button>
+                        <button class="btn btn-outline-danger" id="clear-trip">
+                            <i class="fas fa-trash me-1"></i>Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="trip-summary">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="h4 text-primary mb-0" id="location-count">0</div>
+                                <small class="text-muted">Locations</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="h4 text-success mb-0" id="country-count">0</div>
+                                <small class="text-muted">Countries</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="h4 text-info mb-0" id="movie-count">0</div>
+                                <small class="text-muted">Movies</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trip Locations -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Trip Itinerary</h5>
+                    <small class="text-muted">Drag to reorder</small>
+                </div>
+                <div class="card-body p-0">
+                    <div id="trip-locations">
+                        <div class="p-4 text-center" id="empty-trip">
+                            <i class="fas fa-map-marked-alt fa-3x text-muted mb-3"></i>
+                            <h5>No locations added yet</h5>
+                            <p class="text-muted mb-3">Search for movies or cities and add locations to your trip.</p>
+                            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i>Start Searching
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trip Actions -->
+            <div class="card mt-4" id="trip-actions" style="display: none;">
+                <div class="card-body">
+                    <h6><i class="fas fa-tools me-2"></i>Trip Actions</h6>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" id="optimize-route">
+                            <i class="fas fa-route me-1"></i>Optimize Route
+                        </button>
+                        <button class="btn btn-outline-success" id="export-trip">
+                            <i class="fas fa-download me-1"></i>Export Itinerary
+                        </button>
+                        <button class="btn btn-outline-info" id="share-trip">
+                            <i class="fas fa-share me-1"></i>Share Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Column -->
+        <div class="col-lg-6">
+            <div class="sticky-top" style="top: 20px;">
+                <!-- Trip Map -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-map me-2"></i>Trip Route</h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="btn btn-outline-secondary" id="show-route" disabled>
+                                <i class="fas fa-route"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary" id="fit-trip-bounds">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="trip-map"></div>
+                    </div>
+                </div>
+
+                <!-- Trip Statistics -->
+                <div class="card mt-3" id="trip-stats" style="display: none;">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Trip Statistics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="h5 text-warning mb-0" id="total-distance">-</div>
+                                <small class="text-muted">Estimated Distance</small>
+                            </div>
+                            <div class="col-6">
+                                <div class="h5 text-danger mb-0" id="estimated-time">-</div>
+                                <small class="text-muted">Travel Time</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-lightning-bolt me-2"></i>Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary btn-sm" id="find-accommodation">
+                                <i class="fas fa-bed me-1"></i>Find Accommodation
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" id="get-directions">
+                                <i class="fas fa-directions me-1"></i>Get Directions
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" id="weather-info">
+                                <i class="fas fa-cloud-sun me-1"></i>Weather Info
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/trip.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize trip planner
+    initializeTripMap();
+    loadTripFromStorage();
+    
+    // Event listeners
+    document.getElementById('clear-trip').addEventListener('click', clearTrip);
+    document.getElementById('optimize-route').addEventListener('click', optimizeRoute);
+    document.getElementById('export-trip').addEventListener('click', exportTrip);
+    document.getElementById('share-trip').addEventListener('click', shareTrip);
+    document.getElementById('find-accommodation').addEventListener('click', findAccommodation);
+    document.getElementById('get-directions').addEventListener('click', getDirections);
+    document.getElementById('weather-info').addEventListener('click', showWeatherInfo);
+    
+    // Map controls
+    document.getElementById('show-route').addEventListener('click', toggleRoute);
+    document.getElementById('fit-trip-bounds').addEventListener('click', fitTripBounds);
+});
+
+function clearTrip() {
+    if (confirm('Are you sure you want to clear your entire trip?')) {
+        localStorage.removeItem('movieTrip');
+        loadTripFromStorage();
+        clearTripMap();
+    }
+}
+
+function optimizeRoute() {
+    const trip = JSON.parse(localStorage.getItem('movieTrip') || '[]');
+    if (trip.length < 2) {
+        alert('Add at least 2 locations to optimize the route.');
+        return;
+    }
+    
+    // Simple optimization: sort by proximity
+    // In a real app, you'd use a routing API
+    alert('Route optimization is a premium feature coming soon!');
+}
+
+function exportTrip() {
+    const trip = JSON.parse(localStorage.getItem('movieTrip') || '[]');
+    if (trip.length === 0) {
+        alert('No locations in your trip to export.');
+        return;
+    }
+    
+    let itinerary = "My Movie Location Trip\n";
+    itinerary += "=".repeat(25) + "\n\n";
+    
+    trip.forEach((location, index) => {
+        itinerary += `${index + 1}. ${location.name}\n`;
+        itinerary += `   📍 ${location.city}, ${location.country}\n`;
+        itinerary += `   🎬 ${location.description}\n`;
+        if (location.visit_info) {
+            itinerary += `   ℹ️  ${location.visit_info}\n`;
+        }
+        itinerary += "\n";
+    });
+    
+    itinerary += `Generated by Movie Location Finder\n`;
+    itinerary += `Total Locations: ${trip.length}\n`;
+    
+    // Create and download file
+    const blob = new Blob([itinerary], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'movie-trip-itinerary.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function shareTrip() {
+    const trip = JSON.parse(localStorage.getItem('movieTrip') || '[]');
+    if (trip.length === 0) {
+        alert('No locations in your trip to share.');
+        return;
+    }
+    
+    const tripSummary = `Check out my movie location trip! Visiting ${trip.length} filming locations across ${getUniqueCountries(trip).length} countries.`;
+    
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Movie Location Trip',
+            text: tripSummary,
+            url: window.location.href
+        });
+    } else {
+        // Fallback to copying to clipboard
+        navigator.clipboard.writeText(tripSummary + ' ' + window.location.href).then(() => {
+            alert('Trip details copied to clipboard!');
+        });
+    }
+}
+
+function findAccommodation() {
+    const trip = JSON.parse(localStorage.getItem('movieTrip') || '[]');
+    if (trip.length === 0) {
+        alert('Add locations to your trip first.');
+        return;
+    }
+    
+    // Open accommodation search for the first city
+    const firstCity = trip[0].city;
+    const bookingUrl = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(firstCity)}`;
+    window.open(bookingUrl, '_blank');
+}
+
+function getDirections() {
+    const trip = JSON.parse(localStorage.getItem('movieTrip') || '[]');
+    if (trip.length < 2) {
+        alert('Add at least 2 locations to get directions.');
+        return;
+    }
+    
+    // Create Google Maps directions URL
+    const waypoints = trip.map(loc => `${loc.latitude},${loc.longitude}`);
+    const start = waypoints[0];
+    const end = waypoints[waypoints.length - 1];
+    const middle = waypoints.slice(1, -1).join('|');
+    
+    let url = `https://www.google.com/maps/dir/${start}/${end}`;
+    if (middle) {
+        url += `/?waypoints=${middle}`;
+    }
+    
+    window.open(url, '_blank');
+}
+
+function showWeatherInfo() {
+    alert('Weather information integration coming soon! This will show current weather for your trip locations.');
+}
+
+function toggleRoute() {
+    // Toggle route visibility on map
+    alert('Route display feature coming soon!');
+}
+
+function fitTripBounds() {
+    const trip = JSON.parse(localStorage.getItem('movieTrip') || '[]');
+    if (trip.length > 0 && window.tripMap) {
+        const group = new L.featureGroup(window.tripMarkers || []);
+        if (group.getLayers().length > 0) {
+            window.tripMap.fitBounds(group.getBounds().pad(0.1));
+        }
+    }
+}
+</script>
+{% endblock %}

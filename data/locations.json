@@ -1,0 +1,110 @@
+[
+  {
+    "id": "1",
+    "movie_id": "1",
+    "name": "Hobbiton Movie Set",
+    "city": "Matamata",
+    "country": "New Zealand",
+    "latitude": -37.8721,
+    "longitude": 175.6839,
+    "description": "The famous Hobbiton movie set where the Shire scenes were filmed.",
+    "address": "501 Buckland Road, Hinuera, Matamata",
+    "visit_info": "Tours available daily. Booking recommended."
+  },
+  {
+    "id": "2",
+    "movie_id": "1",
+    "name": "Mount Sunday (Edoras)",
+    "city": "Canterbury",
+    "country": "New Zealand",
+    "latitude": -43.4108,
+    "longitude": 171.0456,
+    "description": "The location where the golden hall of Edoras was built for the Lord of the Rings films.",
+    "address": "Mount Sunday, Canterbury Region",
+    "visit_info": "Remote location requiring 4WD access."
+  },
+  {
+    "id": "3",
+    "movie_id": "2",
+    "name": "Dark Hedges",
+    "city": "Ballymoney",
+    "country": "Northern Ireland",
+    "latitude": 55.1467,
+    "longitude": -6.3806,
+    "description": "The famous tree-lined avenue that served as the Kingsroad in Game of Thrones.",
+    "address": "Bregagh Road, Ballymoney, County Antrim",
+    "visit_info": "Free to visit, best photographed early morning or late evening."
+  },
+  {
+    "id": "4",
+    "movie_id": "2",
+    "name": "Dubrovnik Old Town",
+    "city": "Dubrovnik",
+    "country": "Croatia",
+    "latitude": 42.6420,
+    "longitude": 18.1081,
+    "description": "The historic city that doubled as King's Landing in Game of Thrones.",
+    "address": "Old Town, Dubrovnik, Croatia",
+    "visit_info": "Walking tours available. Entry fees may apply to some locations."
+  },
+  {
+    "id": "5",
+    "movie_id": "3",
+    "name": "Alnwick Castle",
+    "city": "Alnwick",
+    "country": "England",
+    "latitude": 55.4155,
+    "longitude": -1.7061,
+    "description": "The castle that served as Hogwarts School in the Harry Potter films.",
+    "address": "Alnwick Castle, Alnwick, Northumberland",
+    "visit_info": "Open seasonally. Broomstick training sessions available."
+  },
+  {
+    "id": "6",
+    "movie_id": "3",
+    "name": "King's Cross Station Platform 9¾",
+    "city": "London",
+    "country": "England",
+    "latitude": 51.5308,
+    "longitude": -0.1238,
+    "description": "The famous platform where Harry Potter catches the Hogwarts Express.",
+    "address": "King's Cross Station, Euston Rd, London",
+    "visit_info": "Free to visit. Photo opportunities available with trolley prop."
+  },
+  {
+    "id": "7",
+    "movie_id": "4",
+    "name": "Lower Wacker Drive",
+    "city": "Chicago",
+    "country": "USA",
+    "latitude": 41.8868,
+    "longitude": -87.6355,
+    "description": "The underground street where the Batmobile chase scene was filmed.",
+    "address": "Lower Wacker Drive, Chicago, IL",
+    "visit_info": "Public road, can be visited anytime. Underground sections available."
+  },
+  {
+    "id": "8",
+    "movie_id": "5",
+    "name": "221B Baker Street",
+    "city": "London",
+    "country": "England",
+    "latitude": 51.5238,
+    "longitude": -0.1586,
+    "description": "The filming location for Sherlock Holmes' flat in the BBC series.",
+    "address": "North Gower Street, London (doubles as Baker Street)",
+    "visit_info": "Public street, exterior can be viewed anytime."
+  },
+  {
+    "id": "9",
+    "movie_id": "5",
+    "name": "St. Bartholomew's Hospital",
+    "city": "London",
+    "country": "England",
+    "latitude": 51.5175,
+    "longitude": -0.1006,
+    "description": "The hospital where Sherlock works and where the famous rooftop scene was filmed.",
+    "address": "West Smithfield, London",
+    "visit_info": "Working hospital. Exterior and some public areas accessible."
+  }
+]

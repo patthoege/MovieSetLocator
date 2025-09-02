@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "type": "movie",
+    "year": 2001,
+    "director": "Peter Jackson",
+    "genre": ["Fantasy", "Adventure"],
+    "description": "A meek Hobbit from the Shire and eight companions set out on a journey to destroy the powerful One Ring and save Middle-earth from the Dark Lord Sauron."
+  },
+  {
+    "id": "2",
+    "title": "Game of Thrones",
+    "type": "series",
+    "year": 2011,
+    "director": "Various",
+    "genre": ["Fantasy", "Drama"],
+    "description": "Nine noble families fight for control over the mythical lands of Westeros, while an ancient enemy returns after being dormant for thousands of years."
+  },
+  {
+    "id": "3",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "type": "movie",
+    "year": 2001,
+    "director": "Chris Columbus",
+    "genre": ["Fantasy", "Family"],
+    "description": "An orphaned boy enrolls in a school of wizardry, where he learns the truth about himself, his family and the terrible evil that haunts the magical world."
+  },
+  {
+    "id": "4",
+    "title": "The Dark Knight",
+    "type": "movie",
+    "year": 2008,
+    "director": "Christopher Nolan",
+    "genre": ["Action", "Crime", "Drama"],
+    "description": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests."
+  },
+  {
+    "id": "5",
+    "title": "Sherlock",
+    "type": "series",
+    "year": 2010,
+    "director": "Various",
+    "genre": ["Crime", "Drama", "Mystery"],
+    "description": "A modern update finds the famous sleuth and his doctor partner solving crime in 21st century London."
+  }
+]

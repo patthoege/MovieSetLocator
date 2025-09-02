@@ -1,0 +1,245 @@
+/* Custom styles for Movie Location Finder */
+
+/* Hero section styling */
+.bg-gradient {
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(108, 117, 125, 0.05) 100%);
+}
+
+/* Card hover effects */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Movie/location cards */
+.movie-card, .location-card {
+    cursor: pointer;
+    border-left: 4px solid transparent;
+}
+
+.movie-card:hover {
+    border-left-color: var(--bs-primary);
+}
+
+.location-card:hover {
+    border-left-color: var(--bs-success);
+}
+
+/* Map styling */
+#map, #trip-map, #suggestion-map {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.375rem;
+}
+
+/* Trip planner specific styles */
+.trip-location {
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.trip-location:hover {
+    border-left-color: var(--bs-primary);
+    background-color: var(--bs-light);
+}
+
+.trip-location.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.drag-handle {
+    cursor: move;
+    color: var(--bs-secondary);
+    user-select: none;
+}
+
+.drag-handle:hover {
+    color: var(--bs-primary);
+}
+
+/* Badge styling */
+.badge {
+    font-size: 0.75em;
+}
+
+/* Button group improvements */
+.btn-group .btn {
+    border-radius: 0.375rem;
+}
+
+.btn-group .btn:not(:first-child) {
+    margin-left: 0.25rem;
+}
+
+/* Search form enhancements */
+.form-control:focus, .form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Custom markers for trip map */
+.custom-trip-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.trip-marker {
+    background: var(--bs-primary);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.trip-marker:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Popup styling */
+.leaflet-popup-content {
+    margin: 8px 12px;
+}
+
+.location-popup, .trip-location-popup {
+    min-width: 200px;
+}
+
+.location-popup h6, .trip-location-popup h6 {
+    margin-bottom: 0.5rem;
+    color: var(--bs-dark);
+}
+
+.location-popup .btn, .trip-location-popup .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Sticky positioning */
+.sticky-top {
+    position: sticky;
+    z-index: 1020;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--bs-primary);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sticky-top {
+        position: static;
+    }
+    
+    #map, #trip-map, #suggestion-map {
+        height: 300px !important;
+    }
+    
+    .btn-group {
+        flex-wrap: wrap;
+    }
+    
+    .btn-group .btn {
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Form validation styling */
+.was-validated .form-control:valid,
+.was-validated .form-select:valid {
+    border-color: var(--bs-success);
+}
+
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+    border-color: var(--bs-danger);
+}
+
+/* Alert improvements */
+.alert {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.alert-dismissible .btn-close {
+    padding: 0.75rem 1rem;
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+}
+
+/* Utility classes */
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Animation classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar for trip locations */
+#trip-locations {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+#trip-locations::-webkit-scrollbar {
+    width: 6px;
+}
+
+#trip-locations::-webkit-scrollbar-track {
+    background: var(--bs-light);
+}
+
+#trip-locations::-webkit-scrollbar-thumb {
+    background: var(--bs-secondary);
+    border-radius: 3px;
+}
+
+#trip-locations::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-primary);
+}

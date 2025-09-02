@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-5 bg-gradient">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                    Discover Movie Locations
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Find filming locations from your favorite movies and TV series. Plan your trips and visit the places where cinema magic happened.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <form action="{{ url_for('search') }}" method="GET" class="needs-validation" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-search"></i>
+                                        </span>
+                                        <input type="text" 
+                                               class="form-control form-control-lg" 
+                                               name="q" 
+                                               placeholder="Search movies, series, or cities..." 
+                                               required>
+                                        <div class="invalid-feedback">
+                                            Please enter a search term.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <select class="form-select form-select-lg" name="type">
+                                        <option value="movie">Movies & Series</option>
+                                        <option value="city">Cities</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-4">
+                                        <i class="fas fa-search me-2"></i>Search Locations
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-body-secondary">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col">
+                <h2 class="fw-bold">Why Use Movie Location Finder?</h2>
+                <p class="text-muted">Everything you need to plan your movie-themed adventures</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fas fa-map-marked-alt fa-lg text-white"></i>
+                        </div>
+                        <h5 class="fw-bold">Interactive Maps</h5>
+                        <p class="text-muted">Explore filming locations on detailed maps with exact coordinates and visitor information.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fas fa-route fa-lg text-white"></i>
+                        </div>
+                        <h5 class="fw-bold">Trip Planning</h5>
+                        <p class="text-muted">Create custom itineraries with multiple locations and get suggestions for accommodation and transport.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-info rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fas fa-plus fa-lg text-white"></i>
+                        </div>
+                        <h5 class="fw-bold">Contribute</h5>
+                        <p class="text-muted">Know a filming location we haven't listed? Submit suggestions to help grow our database.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Destinations -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold">Popular Movie Destinations</h2>
+                <p class="text-muted">Some of the most visited filming locations around the world</p>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <a href="{{ url_for('search', q='New Zealand', type='city') }}" class="text-decoration-none">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-mountain fa-2x mb-2"></i>
+                            <h6 class="fw-bold">New Zealand</h6>
+                            <small>Lord of the Rings</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ url_for('search', q='London', type='city') }}" class="text-decoration-none">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-city fa-2x mb-2"></i>
+                            <h6 class="fw-bold">London</h6>
+                            <small>Harry Potter, Sherlock</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ url_for('search', q='Dubrovnik', type='city') }}" class="text-decoration-none">
+                    <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-fort-awesome fa-2x mb-2"></i>
+                            <h6 class="fw-bold">Dubrovnik</h6>
+                            <small>Game of Thrones</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ url_for('search', q='Chicago', type='city') }}" class="text-decoration-none">
+                    <div class="card bg-warning text-dark">
+                        <div class="card-body text-center">
+                            <i class="fas fa-building fa-2x mb-2"></i>
+                            <h6 class="fw-bold">Chicago</h6>
+                            <small>The Dark Knight</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        var forms = document.getElementsByClassName('needs-validation');
+        var validation = Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+</script>
+{% endblock %}
