@@ -106,10 +106,29 @@
                                             <i class="fas fa-plus me-1"></i>Add to Trip
                                         </button>
                                     </div>
-                                    <button class="btn btn-outline-info btn-sm get-accommodation" 
-                                            data-city="{{ location.city }}">
-                                        <i class="fas fa-bed me-1"></i>Find Stay
-                                    </button>
+                                    
+                                    <div class="d-flex gap-2">
+                                        {% if current_user.is_authenticated %}
+                                        <!-- Favorite Button -->
+                                        <button class="btn btn-outline-danger btn-sm favorite-btn" 
+                                                data-location-id="{{ location.id }}"
+                                                title="Add to favorites">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        
+                                        <!-- Visited Button -->
+                                        <button class="btn btn-outline-warning btn-sm visited-btn" 
+                                                data-location-id="{{ location.id }}"
+                                                title="Mark as visited">
+                                            <i class="far fa-check-circle"></i>
+                                        </button>
+                                        {% endif %}
+                                        
+                                        <button class="btn btn-outline-info btn-sm get-accommodation" 
+                                                data-city="{{ location.city }}">
+                                            <i class="fas fa-bed me-1"></i>Find Stay
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -214,6 +233,18 @@ document.addEventListener('DOMContentLoaded', function() {
             const movieId = btn.dataset.movieId;
             loadMovieLocations(movieId);
         }
+        
+        if (e.target.closest('.favorite-btn')) {
+            const btn = e.target.closest('.favorite-btn');
+            const locationId = btn.dataset.locationId;
+            toggleFavorite(btn, locationId);
+        }
+        
+        if (e.target.closest('.visited-btn')) {
+            const btn = e.target.closest('.visited-btn');
+            const locationId = btn.dataset.locationId;
+            markVisited(btn, locationId);
+        }
     });
 });
 
@@ -288,6 +319,97 @@ function loadMovieLocations(movieId) {
         .catch(error => {
             console.error('Error loading movie locations:', error);
         });
+}
+
+function toggleFavorite(btn, locationId) {
+    const icon = btn.querySelector('i');
+    const isFavorited = icon.classList.contains('fas');
+    
+    const method = isFavorited ? 'DELETE' : 'POST';
+    
+    fetch(`/api/favorite/${locationId}`, {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'added') {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            btn.classList.remove('btn-outline-danger');
+            btn.classList.add('btn-danger');
+            btn.title = 'Remove from favorites';
+            showToast('Added to favorites', 'success');
+        } else if (data.status === 'removed') {
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            btn.classList.remove('btn-danger');
+            btn.classList.add('btn-outline-danger');
+            btn.title = 'Add to favorites';
+            showToast('Removed from favorites', 'info');
+        } else if (data.status === 'exists') {
+            showToast('Already in favorites', 'warning');
+        }
+    })
+    .catch(error => {
+        console.error('Error toggling favorite:', error);
+        showToast('Error updating favorites', 'error');
+    });
+}
+
+function markVisited(btn, locationId) {
+    const icon = btn.querySelector('i');
+    
+    fetch(`/api/visit/${locationId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            rating: null,
+            notes: ''
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'added') {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            btn.classList.remove('btn-outline-warning');
+            btn.classList.add('btn-warning');
+            btn.title = 'Visited';
+            btn.disabled = true;
+            showToast('Marked as visited', 'success');
+        } else if (data.status === 'exists') {
+            showToast('Already marked as visited', 'info');
+        }
+    })
+    .catch(error => {
+        console.error('Error marking as visited:', error);
+        showToast('Error marking as visited', 'error');
+    });
+}
+
+function showToast(message, type = 'info') {
+    // Create toast notification
+    const toast = document.createElement('div');
+    toast.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+    toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 300px;';
+    toast.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    // Auto remove after 3 seconds
+    setTimeout(() => {
+        if (toast && toast.parentNode) {
+            toast.remove();
+        }
+    }, 3000);
 }
 </script>
 {% endblock %}

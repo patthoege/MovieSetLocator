@@ -49,6 +49,55 @@
                         </a>
                     </li>
                 </ul>
+                
+                <!-- Theme Toggle and User Menu -->
+                <ul class="navbar-nav">
+                    <!-- Theme Toggle -->
+                    <li class="nav-item">
+                        <button class="btn btn-link nav-link border-0" id="theme-toggle" title="Toggle theme">
+                            <i class="fas fa-moon" id="theme-icon"></i>
+                        </button>
+                    </li>
+                    
+                    {% if current_user.is_authenticated %}
+                    <!-- User Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>{{ current_user.get_full_name() }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('profile') }}">
+                                    <i class="fas fa-user me-2"></i>My Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('edit_profile') }}">
+                                    <i class="fas fa-cog me-2"></i>Settings
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('logout') }}">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <!-- Guest Links -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('register') }}">
+                            <i class="fas fa-user-plus me-1"></i>Register
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
             </div>
         </div>
     </nav>
@@ -110,6 +159,96 @@
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     
+    <!-- Theme Toggle Script -->
+    <script>
+    // Theme Management
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlElement = document.documentElement;
+
+    // Get current theme from user preference or localStorage
+    function getCurrentTheme() {
+        {% if current_user.is_authenticated %}
+            return '{{ current_user.theme_preference }}';
+        {% else %}
+            return localStorage.getItem('theme') || 'dark';
+        {% endif %}
+    }
+
+    // Apply theme
+    function applyTheme(theme) {
+        htmlElement.setAttribute('data-bs-theme', theme);
+        
+        if (theme === 'light') {
+            themeIcon.className = 'fas fa-sun';
+            themeToggle.title = 'Switch to dark mode';
+        } else {
+            themeIcon.className = 'fas fa-moon';
+            themeToggle.title = 'Switch to light mode';
+        }
+        
+        // Store in localStorage for non-authenticated users
+        {% if not current_user.is_authenticated %}
+            localStorage.setItem('theme', theme);
+        {% endif %}
+    }
+
+    // Initialize theme on page load
+    const currentTheme = getCurrentTheme();
+    applyTheme(currentTheme);
+
+    // Theme toggle event listener
+    themeToggle.addEventListener('click', async function() {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        applyTheme(newTheme);
+        
+        // Update user preference if authenticated
+        {% if current_user.is_authenticated %}
+        try {
+            const response = await fetch('/api/user/theme', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ theme: newTheme })
+            });
+            
+            if (!response.ok) {
+                console.error('Failed to update theme preference');
+            }
+        } catch (error) {
+            console.error('Error updating theme preference:', error);
+        }
+        {% endif %}
+    });
+
+    // Smooth page transitions
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add fade-in animation to main content
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.3s ease-in-out';
+        
+        setTimeout(() => {
+            document.body.style.opacity = '1';
+        }, 50);
+        
+        // Add hover animations to cards
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+    </script>
+
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>

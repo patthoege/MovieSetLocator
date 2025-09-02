@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Movie Location Finder{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Profile Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <div class="card bg-gradient-primary text-white border-0">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="avatar-placeholder bg-white text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h2 class="mb-1">{{ current_user.get_full_name() }}</h2>
+                            <p class="mb-2 opacity-75">@{{ current_user.username }}</p>
+                            <small class="opacity-75">
+                                <i class="fas fa-calendar me-1"></i>
+                                Member since {{ current_user.created_at.strftime('%B %Y') }}
+                            </small>
+                        </div>
+                        <div class="col-auto">
+                            <a href="{{ url_for('edit_profile') }}" class="btn btn-light">
+                                <i class="fas fa-edit me-2"></i>Edit Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-primary mb-2">
+                        <i class="fas fa-heart fa-2x"></i>
+                    </div>
+                    <h3 class="mb-1">{{ favorite_locations|length }}</h3>
+                    <p class="text-muted mb-0">Favorite Locations</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-success mb-2">
+                        <i class="fas fa-map-marker-alt fa-2x"></i>
+                    </div>
+                    <h3 class="mb-1">{{ visited_locations|length }}</h3>
+                    <p class="text-muted mb-0">Places Visited</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-info mb-2">
+                        <i class="fas fa-globe fa-2x"></i>
+                    </div>
+                    <h3 class="mb-1">{{ visited_locations|selectattr('country')|map(attribute='country')|unique|list|length }}</h3>
+                    <p class="text-muted mb-0">Countries Explored</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Favorite Locations -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-heart text-danger me-2"></i>Favorite Locations
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if favorite_locations %}
+                        <div class="list-group list-group-flush">
+                            {% for location in favorite_locations %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ location.name }}</h6>
+                                    <small>{{ location.favorited_at.strftime('%b %d, %Y') }}</small>
+                                </div>
+                                <p class="mb-1 text-muted">{{ location.city }}, {{ location.country }}</p>
+                                <small class="text-truncate">{{ location.description[:100] }}...</small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-heart-broken fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No favorite locations yet</p>
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-search me-1"></i>Explore Locations
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Visited Locations -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-check-circle text-success me-2"></i>Visited Locations
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if visited_locations %}
+                        <div class="list-group list-group-flush">
+                            {% for location in visited_locations %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ location.name }}</h6>
+                                    <small>{{ location.visited_at.strftime('%b %d, %Y') }}</small>
+                                </div>
+                                <p class="mb-1 text-muted">{{ location.city }}, {{ location.country }}</p>
+                                {% if location.rating %}
+                                <div class="mb-1">
+                                    {% for i in range(1, 6) %}
+                                        {% if i <= location.rating %}
+                                            <i class="fas fa-star text-warning"></i>
+                                        {% else %}
+                                            <i class="far fa-star text-muted"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {% if location.notes %}
+                                <small class="text-muted">"{{ location.notes[:80] }}..."</small>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-map-marked-alt fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No visited locations yet</p>
+                            <a href="{{ url_for('trip_planner') }}" class="btn btn-outline-success">
+                                <i class="fas fa-route me-1"></i>Plan a Trip
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+</style>
+{% endblock %}
