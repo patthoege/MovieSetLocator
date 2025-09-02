@@ -1,0 +1,113 @@
+I want you to act as a full-stack AI developer and project architect. We are building a Movie Location Finder Web App. Your task is to generate detailed, step-by-step guidance, and code snippets for backend, frontend, database, and AI-enhanced features. Follow the roadmap below and provide the necessary code, folder structure, API endpoints, React components, and integrations. Include explanations where needed.
+
+Project Requirements:
+
+Core Features (Phase 1):
+
+Search by city, movie, or series.
+
+Display filming locations on a map.
+
+Plan trips with reorderable location lists.
+
+Suggest transport and lodging options.
+
+User suggestion system for movies/locations (moderated).
+
+Optional: future user accounts, trip ratings, trip sharing.
+
+Tech Stack:
+
+Frontend: React.js, Next.js, Tailwind CSS
+
+Backend: Django + Django REST Framework (DRF)
+
+Database: PostgreSQL
+
+Maps: Google Maps API / Leaflet
+
+Email: SendGrid / Mailgun / SMTP
+
+Hosting: Render, Railway, Vercel, or Netlify
+
+Version Control: Git + GitHub
+
+Phase 2: Backend Setup
+
+Create Django models: Movie, Series, City, Location, TripPlan, SuggestedLocation, User (future), AccommodationLink
+
+Expose REST APIs for CRUD operations, search, and suggestions
+
+Secure admin panel for moderation
+
+Plan backend for future authentication and trip-saving features
+
+Phase 3: Frontend Setup
+
+React + Tailwind UI with mobile-friendly design
+
+Components: search bar, location list, interactive map, trip planner, suggestion form
+
+Integrate frontend with backend API
+
+Display map markers, routes, and trip reorder functionality
+
+Phase 4: Integrations
+
+Map API: generate optimized routes, link to directions
+
+Affiliate programs: Airbnb, Booking.com, GetYourGuide (with tracking)
+
+User suggestions: moderated via admin panel
+
+Optional: tickets, transport info
+
+Phase 5: User Accounts (Future)
+
+Registration/login/logout
+
+Google/Facebook login
+
+Save and share trips
+
+Email notifications
+
+Phase 6: Scaling & Monetization
+
+Deployment: Railway/Render (backend), Netlify/Vercel (frontend)
+
+Monetization via affiliate links and premium features (export trips, offline access)
+
+Phase 7: PWA / Mobile App (Future)
+
+Installable PWA with service worker, manifest, offline fallback
+
+Future Flutter/React Native mobile app
+
+Tasks for AI:
+
+Suggest an optimal folder structure for Django + React project
+
+Generate Django models and serializers with relations
+
+Provide DRF API views and URL routes
+
+Generate React components with Tailwind CSS
+
+Integrate Google Maps markers and route planning
+
+Implement suggestion submission and admin moderation
+
+Include step-by-step deployment instructions
+
+Suggest optional AI features (e.g., recommending filming locations based on popularity or similar movies)
+
+Output Format:
+
+Provide code snippets ready to use
+
+Include short explanations for each snippet
+
+Include API example responses
+
+Suggest next steps for integration and testing
